@@ -1,0 +1,10 @@
+{
+  "--install --add-users`: a generic project with no database (512 MB) whose pages": "--install --add-users`: مشروع عام بلا قاعدة بيانات (512 MB) ترسل صفحاته",
+  "` adds the email step pack @webship-js/mailpit-steps and the address of the inbox to the tests of every DDEV project; `--run` runs the suite.": "` يضيف حزمة خطوات البريد @webship-js/mailpit-steps وعنوان صندوق الوارد إلى اختبارات كل مشروع DDEV؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-tools-mailpit.sh": "`bash cmd-tools-mailpit.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "A mail demo is built with `bash cmd-mailpit-project.sh": "يُبنى عرض البريد بالأمر `bash cmd-mailpit-project.sh",
+  "so a site's mail never leaves the machine; its inbox answers at https://": "فلا يغادر بريد الموقع الجهاز أبدًا؛ ويجيب صندوق الوارد على https://",
+  "Mail catcher": "ملتقط البريد",
+  "The inbox tool for every project's mail catcher, a mail demo builder, and the email step pack in every project's tests": "أداة صندوق الوارد لملتقط البريد في كل مشروع، ومنشئ عرض البريد، وحزمة خطوات البريد في اختبارات كل مشروع"
+}

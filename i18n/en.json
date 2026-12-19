@@ -1,0 +1,8 @@
+[
+  "--install --add-users`: a generic project with no database (512 MB) whose pages",
+  "` adds the email step pack @webship-js/mailpit-steps and the address of the inbox to the tests of every DDEV project; `--run` runs the suite.",
+  "`bash cmd-tools-mailpit.sh",
+  "`bash cmd-tools-testing.sh",
+  "A mail demo is built with `bash cmd-mailpit-project.sh",
+  "so a site's mail never leaves the machine; its inbox answers at https://"
+]
