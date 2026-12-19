@@ -1,0 +1,111 @@
+{
+  "name": "@webship.co/workspace-mailpit",
+  "version": "1.0.0",
+  "description": "The mail catcher for Webship Workspace: the inbox tool (`cmd-tools-mailpit.sh`: where a project's inbox is, the newest emails, the newest in full, an empty inbox) for every DDEV project of a sites folder, the mail demo builder (`cmd-mailpit-project.sh`, pages that send a sign-up, a password reset, a login code and a report with files to the project's own mail catcher, with its accounts), the email step pack wired into the testing setup of every DDEV project, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-mailpit.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "mailpit",
+    "label": "Mail catcher",
+    "summary": "The inbox tool for every project's mail catcher, a mail demo builder, and the email step pack in every project's tests",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-mailpit-project.sh",
+        "commands/cmd-tools-mailpit.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-mailpit.sh"
+      ],
+      "args": [
+        "scripts/args/arg-mailpit.sh",
+        "scripts/args/arg-mailpit-tool.sh"
+      ],
+      "machine": [
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/mailpit-site-builder.md",
+        "ai/agents/mailpit-tester.md"
+      ],
+      "skills": [
+        "ai/skills/mailpit-scenarios"
+      ],
+      "commands": [
+        "ai/commands/mailpit-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/mailpit-build-and-test.md",
+        "ai/prompts/mailpit-email-recipes.md"
+      ]
+    },
+    "features": [
+      "features/mailpit.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
